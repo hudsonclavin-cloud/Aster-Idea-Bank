@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/hudsonclavin-cloud/asteroid-mining-planner",
+  "path": "mcp/package.json",
+  "commit": "50272cc1ee6aef7b8a599e766d4fc787bf286917",
+  "commitDate": "2026-11-29T22:04:20-05:00",
+  "pathLastChanged": "52cdcd1 2026-10-14T15:07:42-04:00",
+  "committedBlob": "f3e5b10f51a91bb4dad4e1ebf7cfd50b9e48eb89",
+  "readBlob": "f3e5b10f51a91bb4dad4e1ebf7cfd50b9e48eb89",
+  "sourceSha256": "d625a2cdda383bd15f7b50c023f37a93a1b79e7f6a50cddea90738d893fd64d5",
+  "sourceBytes": 1254,
+  "copiedAt": "2026-12-01T07:20:39.493Z",
+  "mode": "copy",
+  "note": "the MCP package's scripts; the mcp CI job runs its test script through npm --prefix",
+  "readMatchesCommitted": true,
+  "writtenSha256": "d625a2cdda383bd15f7b50c023f37a93a1b79e7f6a50cddea90738d893fd64d5",
+  "writtenBytes": 1254
+}

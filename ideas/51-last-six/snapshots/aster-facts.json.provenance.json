@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/hudsonclavin-cloud/asteroid-mining-planner",
+  "path": "STATUS.md",
+  "commit": "50272cc1ee6aef7b8a599e766d4fc787bf286917",
+  "commitDate": "2026-11-29T22:04:20-05:00",
+  "pathLastChanged": "0815757 2026-11-29T17:35:57-05:00",
+  "committedBlob": "70de6b0feb6e8af04071577f9b9aacfd5b87bd08",
+  "readBlob": "70de6b0feb6e8af04071577f9b9aacfd5b87bd08",
+  "sourceSha256": "a6e31863ccf31e91cece52cb37ac34aab3007a45a97f22e5baac9c83f56cfffe",
+  "sourceBytes": 85235,
+  "copiedAt": "2026-12-01T07:22:24.110Z",
+  "mode": "derived",
+  "note": "derived by build-data.mjs from the committed blobs of STATUS.md, AGENTS.md, package.json, tools/slice16-harness/mcp-client.mjs, tools/slice16-harness/test/pipeline.test.mjs and the git tree of tools/slice16-harness/test and mcp/test; each quoted line carries its line number and each source its blob id inside the file",
+  "readMatchesCommitted": true,
+  "writtenSha256": "fbb32c9aa57f5d7b580ac700361d1eecbf50d39f59faea17a40fe5fb6c2eb811",
+  "writtenBytes": 3242
+}

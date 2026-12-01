@@ -1,0 +1,49 @@
+Last Six: is the Slice 16 harness suite run by CI?
+source   this folder's snapshots
+commit   50272cc (2026-11-29T22:04:20-05:00)
+
+workflow .github/workflows/ci.yml: 5 jobs
+  typecheck
+    :32  npm ci
+    :35  npx tsc --noEmit
+  build
+    :51  npm ci
+    :54  npm run build
+  golden-numbers
+    :73  node --test tests/v2-golden/launch-vehicles.golden.test.mjs
+  full-tests
+    :91  npm ci
+    :94  node tools/run-tests.mjs
+  mcp
+    :116  npm ci
+    :119  npm --prefix mcp ci
+    :122  npm --prefix mcp test
+    :125  npm --prefix mcp run eval
+    :128  node mcp/scripts/assert-eval-pass.mjs mcp/eval/slice15-eval-report.json --fresh
+
+Slice 16 harness (tools/slice16-harness/test): 0 of 6 test files launched by a CI step  ->  OPEN
+  -  tools/slice16-harness/test/dd-rulings.test.mjs   no CI step
+  -  tools/slice16-harness/test/grade.test.mjs   no CI step
+  -  tools/slice16-harness/test/grader.test.mjs   no CI step
+  -  tools/slice16-harness/test/pipeline.test.mjs   no CI step
+  -  tools/slice16-harness/test/remediation.test.mjs   no CI step
+  -  tools/slice16-harness/test/runtime-guards.test.mjs   no CI step
+  prerequisite: the harness MCP client refuses without mcp/dist ("MCP server build not found"), so the step must follow an MCP build in the same job
+
+MCP package (mcp/test): 3 of 3 test files launched by a CI step  ->  CLOSED
+  ok mcp/test/compute-tools.test.ts   job mcp, :122
+  ok mcp/test/envelope.test.ts   job mcp, :122
+  ok mcp/test/provenance-bake.test.ts   job mcp, :122
+  via npm --prefix mcp test  >  [mcp/package.json "test"]  >  node --test dist/mcp/test/*.js
+
+full-tests runner (tools/run-tests.mjs, job full-tests, :94) walks: tests, src/v2  -> does not include tools/slice16-harness/test
+
+what STATUS.md says
+  STATUS.md:368  "CI runs neither the MCP package tests nor the Slice 16 suite"
+      MCP half: stale: a CI step runs the MCP package tests
+      Slice 16 half: holds
+  STATUS.md:420  "to do: MCP + Slice 16 suites into Actions"
+      MCP half: done: a CI step runs the MCP package tests
+      Slice 16 half: open
+
+OPEN: no CI step runs the Slice 16 harness suite.

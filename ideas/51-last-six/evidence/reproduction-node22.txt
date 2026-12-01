@@ -1,0 +1,35 @@
+Last Six: reproduction
+aster     50272cc1ee6aef7b8a599e766d4fc787bf286917 (2026-11-29T22:04:20-05:00)
+node      v22.23.5 on linux x64
+clone     a throwaway directory under the system temp folder; the checkout given was only read
+
+A. clean clone, nothing installed, nothing built
+   $ node --test tools/slice16-harness/test/*.test.mjs
+   exit 1; tests 191, pass 190, fail 1, skipped 0
+   failed: A7-4: Google emits no non-string enum member
+   reason printed: MCP server build not found at <clone>/mcp/dist/mcp/src/index.js.
+
+B. the mcp job of the patched workflow, run line by run line
+   ok   Install root dependencies  [2.2 s]
+        $ npm ci
+   ok   Install MCP dependencies  [1.9 s]
+        $ npm --prefix mcp ci
+   ok   MCP build and tests  [5.3 s]
+        $ npm --prefix mcp test
+        tests 29, pass 29, fail 0, skipped 0
+   ok   Slice 16 harness tests  [0.6 s]
+        $ node --test tools/slice16-harness/test/*.test.mjs
+        tests 191, pass 191, fail 0, skipped 0
+        files this step changed (git status): none
+   ok   MCP eval  [2.8 s]
+        $ npm --prefix mcp run eval
+        files this step changed (git status): M mcp/eval/slice15-eval-report.json, M mcp/eval/slice15-eval-summary.md
+   ok   MCP eval must pass every pair, from this run  [0.0 s]
+        $ node mcp/scripts/assert-eval-pass.mjs mcp/eval/slice15-eval-report.json --fresh
+
+C. the new step again, in a network namespace with no interfaces
+   $ unshare -rn node --test tools/slice16-harness/test/*.test.mjs
+   exit 0; tests 191, pass 191, fail 0, skipped 0
+
+changed in the clone after the job (the first is the patch itself): M .github/workflows/ci.yml, M mcp/eval/slice15-eval-report.json, M mcp/eval/slice15-eval-summary.md
+RESULT: every run line of the patched mcp job exited 0.

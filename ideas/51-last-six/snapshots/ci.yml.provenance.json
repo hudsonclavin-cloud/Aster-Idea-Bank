@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/hudsonclavin-cloud/asteroid-mining-planner",
+  "path": ".github/workflows/ci.yml",
+  "commit": "50272cc1ee6aef7b8a599e766d4fc787bf286917",
+  "commitDate": "2026-11-29T22:04:20-05:00",
+  "pathLastChanged": "6ace68c 2026-11-18T21:33:23-05:00",
+  "committedBlob": "64ba444a6a83945605e32879fcc85629769e4afe",
+  "readBlob": "64ba444a6a83945605e32879fcc85629769e4afe",
+  "sourceSha256": "bbee1cb38fcfe0ae325405b1bb6577b74a7527d6639d1d4fcdcad92e881eca62",
+  "sourceBytes": 3469,
+  "copiedAt": "2026-12-01T07:20:39.354Z",
+  "mode": "copy",
+  "note": "Aster's only workflow, whole, as the text the checker parses and the patch applies to",
+  "readMatchesCommitted": true,
+  "writtenSha256": "bbee1cb38fcfe0ae325405b1bb6577b74a7527d6639d1d4fcdcad92e881eca62",
+  "writtenBytes": 3469
+}

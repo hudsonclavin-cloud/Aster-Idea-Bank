@@ -1,0 +1,121 @@
+{
+ "about": "Derived by ideas/51-last-six/build-data.mjs from committed blobs of the Aster checkout. Every quoted line carries its line number; every source its blob id.",
+ "commit": "50272cc1ee6aef7b8a599e766d4fc787bf286917",
+ "commitDate": "2026-11-29T22:04:20-05:00",
+ "sources": [
+  {
+   "path": "STATUS.md",
+   "blob": "70de6b0feb6e8af04071577f9b9aacfd5b87bd08"
+  },
+  {
+   "path": "AGENTS.md",
+   "blob": "a8dd65c569574a98f6401768bbd67a87ed00bdac"
+  },
+  {
+   "path": "package.json",
+   "blob": "1fba40a57c145a87e56d3737f0009f74d4271dda"
+  },
+  {
+   "path": "tools/slice16-harness/mcp-client.mjs",
+   "blob": "94b5e6880750a7ef002a760d3193c868369fe829"
+  },
+  {
+   "path": "tools/slice16-harness/test/pipeline.test.mjs",
+   "blob": "811f7089860302cdb97ff47b6b5a12dbcfdda528"
+  }
+ ],
+ "harnessTests": [
+  {
+   "path": "tools/slice16-harness/test/dd-rulings.test.mjs",
+   "blob": "2a45907c0fbde9c86af336cf7277c4ffa8a5f259"
+  },
+  {
+   "path": "tools/slice16-harness/test/grade.test.mjs",
+   "blob": "95741660b0cdc720f2105bd9858f9c3eff8d50a2"
+  },
+  {
+   "path": "tools/slice16-harness/test/grader.test.mjs",
+   "blob": "fc0a02373e7f27789339aefeb695349b25e6ca36"
+  },
+  {
+   "path": "tools/slice16-harness/test/pipeline.test.mjs",
+   "blob": "811f7089860302cdb97ff47b6b5a12dbcfdda528"
+  },
+  {
+   "path": "tools/slice16-harness/test/remediation.test.mjs",
+   "blob": "4847c823a938ef2551f9f4b538c5347a64237500"
+  },
+  {
+   "path": "tools/slice16-harness/test/runtime-guards.test.mjs",
+   "blob": "147cc6cc95fd55e69060068a92017a0c0a14ebfd"
+  }
+ ],
+ "mcpTests": [
+  {
+   "path": "mcp/test/compute-tools.test.ts",
+   "blob": "0e76aea8c8c1a8e73089bb0ce17bbd95128e1a92"
+  },
+  {
+   "path": "mcp/test/envelope.test.ts",
+   "blob": "0a665aed57a55e84a9e4f54d0c458480f1a82ffc"
+  },
+  {
+   "path": "mcp/test/provenance-bake.test.ts",
+   "blob": "917404121ff6d923c4fa282b51c5e463fa59134c"
+  }
+ ],
+ "status": [
+  {
+   "line": 361,
+   "text": "| Slice 16 harness | `node --test tools/slice16-harness/test/*.test.mjs` | **191 / 191 pass** when last measured |"
+  },
+  {
+   "line": 368,
+   "text": "**CI gap, still open (L4-1):** CI runs neither the MCP package tests nor the Slice 16 suite, and the default `npm test` is not truthful about coverage."
+  },
+  {
+   "line": 420,
+   "text": "7. CI hardening (L4-1/L4-3): MCP + Slice 16 suites into Actions; truthful default `npm test`."
+  }
+ ],
+ "agents": [
+  {
+   "line": 151,
+   "text": "- Compiled mcp layout: tests at `mcp/dist/mcp/test/*.js`, entry at"
+  }
+ ],
+ "rootScripts": [
+  {
+   "line": 12,
+   "text": "    \"test\": \"node --test tests/*.test.mjs\","
+  },
+  {
+   "line": 13,
+   "text": "    \"test:all\": \"node tools/run-tests.mjs\","
+  },
+  {
+   "line": 15,
+   "text": "    \"verify\": \"npm run typecheck:v2 && npm run test:all\","
+  }
+ ],
+ "mcpClient": [
+  {
+   "line": 109,
+   "text": "      `MCP server build not found at ${serverPath}.\\n` +"
+  },
+  {
+   "line": 110,
+   "text": "      'Build it first:  cd mcp && npm install && npm run build\\n' +"
+  },
+  {
+   "line": 111,
+   "text": "      '(The harness never installs dependencies on its own.)'"
+  }
+ ],
+ "pipelineConnect": [
+  {
+   "line": 630,
+   "text": "test('A7-4: Google emits no non-string enum member', async () => {"
+  }
+ ]
+}

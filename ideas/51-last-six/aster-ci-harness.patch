@@ -1,0 +1,17 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 64ba444..c0ec4ef 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -121,6 +121,12 @@ jobs:
+       - name: MCP build and tests
+         run: npm --prefix mcp test
+ 
++      - name: Slice 16 harness tests
++        # tools/slice16-harness/test/: the grader, pipeline and runtime-guard tests of the
++        # agent-honesty study. No other job ran them (STATUS L4-1). One of them connects to
++        # the built MCP server, so this step must stay after the build above.
++        run: node --test tools/slice16-harness/test/*.test.mjs
++
+       - name: MCP eval
+         run: npm --prefix mcp run eval
+ 

@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/hudsonclavin-cloud/asteroid-mining-planner",
+  "path": "package.json",
+  "commit": "50272cc1ee6aef7b8a599e766d4fc787bf286917",
+  "commitDate": "2026-11-29T22:04:20-05:00",
+  "pathLastChanged": "e5cdc9d 2026-10-26T15:06:42-04:00",
+  "committedBlob": "1fba40a57c145a87e56d3737f0009f74d4271dda",
+  "readBlob": "1fba40a57c145a87e56d3737f0009f74d4271dda",
+  "sourceSha256": "0fa24febcd7c6e456c04394c0dfac6758d91b3e60ea1097313a9252e11076c11",
+  "sourceBytes": 874,
+  "copiedAt": "2026-12-01T07:23:32.796Z",
+  "mode": "copy",
+  "note": "Aster's root package scripts; the build job runs npm run build and the docs name npm test / test:all / verify",
+  "readMatchesCommitted": true,
+  "writtenSha256": "0fa24febcd7c6e456c04394c0dfac6758d91b3e60ea1097313a9252e11076c11",
+  "writtenBytes": 874
+}
