@@ -84,7 +84,7 @@ Every report prints what was relied on without being followed. "Taken on trust" 
 - Five tests are consistency checks, not evidence. They confirm that the sidecar hashes match the bytes, that `example.txt` equals what `--snapshot` prints, that the evidence files say what this README says, and that `DISPATCH.md` carries the patch whole and quotes both STATUS.md lines exactly. They catch drift between files in this folder. They cannot catch an error all the files share.
 - With the Aster checkout present, every quoted line and file list is compared with what git holds at `50272cc`.
 
-`node tools/check.mjs ideas/51-last-six` passes (22 files, 393 KB).
+`node tools/check.mjs ideas/51-last-six` passes (22 files, about 400 KB of the 500 KB budget).
 
 ## Honest assessment
 
