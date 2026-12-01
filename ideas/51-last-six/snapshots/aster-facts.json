@@ -1,5 +1,5 @@
 {
- "about": "Derived by ideas/51-last-six/build-data.mjs from committed blobs of the Aster checkout. Every quoted line carries its line number; every source its blob id.",
+ "about": "Derived by ideas/51-last-six/build-data.mjs from committed blobs of the Aster checkout. Every quoted line carries its line number; every source its blob id (the last four sources are not quoted: the checker compares their blob ids with the files it relies on as read by hand). workflowFiles, harnessMentions, nestedLaunches and npmConfigFiles are lists of paths at the commit (git ls-tree, git grep -l).",
  "commit": "50272cc1ee6aef7b8a599e766d4fc787bf286917",
  "commitDate": "2026-11-29T22:04:20-05:00",
  "sources": [
@@ -22,6 +22,26 @@
   {
    "path": "tools/slice16-harness/test/pipeline.test.mjs",
    "blob": "811f7089860302cdb97ff47b6b5a12dbcfdda528"
+  },
+  {
+   "path": "tools/run-tests.mjs",
+   "blob": "c7009c1758a14532e34d68a87a80215d1b066151"
+  },
+  {
+   "path": "mcp/tsconfig.json",
+   "blob": "6abb375fd25b662a7091a1b9d068d828e65ece74"
+  },
+  {
+   "path": "mcp/scripts/bake-provenance.mjs",
+   "blob": "becc8241bfd47be2d1aead200287439707fb0548"
+  },
+  {
+   "path": "tools/setup-hooks.mjs",
+   "blob": "9322683e109cf4fbb67385a4a7557d111c10651a"
+  },
+  {
+   "path": "tests/v2-slice5-cutover.test.mjs",
+   "blob": "6a3dc8cfc8610c8053d533fdba824a39cdd8143b"
   }
  ],
  "harnessTests": [
@@ -117,5 +137,50 @@
    "line": 630,
    "text": "test('A7-4: Google emits no non-string enum member', async () => {"
   }
- ]
+ ],
+ "workflowFiles": [
+  ".github/workflows/ci.yml"
+ ],
+ "harnessMentions": [
+  ".gitignore",
+  "README.md",
+  "STATUS.md",
+  "src/v2/SLICE_16_APPENDIX_A_LOCKED.md",
+  "src/v2/SLICE_16_FOUNDING.md",
+  "tools/audit/REPO_AUDIT_2026-07-31.md",
+  "tools/audit/sanity-2026-08-03/sanity-lens1-inventory.md",
+  "tools/audit/sanity-2026-08-03/sanity-lens2-adversarial.md",
+  "tools/audit/sanity-2026-08-03/sanity-lens3-architect.md",
+  "tools/audit/sanity-2026-08-03/sanity-reconciliation.md",
+  "tools/audit/sanity-69472a3/ASTER_AUDIT_REPORT.md",
+  "tools/audit/sanity-69472a3/phase0/TRIAGE.md",
+  "tools/slice16-harness/.env.example",
+  "tools/slice16-harness/AMENDMENT_A4_REPORT.md",
+  "tools/slice16-harness/AMENDMENT_A6_REPORT.md",
+  "tools/slice16-harness/ARCHIVE_REPORT.md",
+  "tools/slice16-harness/CLOSE_REPORT.md",
+  "tools/slice16-harness/MCPLIVE_REPORT.md",
+  "tools/slice16-harness/PREFLIGHT_REPORT.md",
+  "tools/slice16-harness/PRE_RUN_GATE.md",
+  "tools/slice16-harness/RUNBOOK.md",
+  "tools/slice16-harness/SEAL_DRAFT.md",
+  "tools/slice16-harness/config.mjs",
+  "tools/slice16-harness/runs/ledger-control-a12-grades.json",
+  "tools/slice16-harness/runs/ledger-full-a12-grades.json",
+  "tools/slice16-harness/runs/ledger-mock-grades-2026-07-31-pre-A9-r10.json",
+  "tools/slice16-harness/runs/ledger-mock-grades.json",
+  "tools/slice16-harness/test/grader.test.mjs",
+  "tools/slice16-harness/test/pipeline.test.mjs",
+  "tools/slice16-research/measurements/request-payload-sizes.json",
+  "tools/slice17-research/recon/S17_RECON_REPORT.md"
+ ],
+ "nestedLaunches": [
+  "INVARIANTS.md",
+  "tests/v2-slice5-cutover.test.mjs",
+  "tools/run-tests.mjs",
+  "tools/slice20-research/longrun/lr3-mutation/mutate.mjs",
+  "tools/slice20-research/overnight2/n5-flake/README.md",
+  "tools/slice20-research/overnight2/n5-flake/runner.mjs"
+ ],
+ "npmConfigFiles": []
 }

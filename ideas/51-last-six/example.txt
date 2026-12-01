@@ -2,6 +2,9 @@ Last Six: is the Slice 16 harness suite run by CI?
 source   this folder's snapshots
 commit   50272cc (2026-11-29T22:04:20-05:00)
 
+triggers push (branches: [main]), pull_request, workflow_dispatch
+         push and pull_request start it; a branches: filter is taken as written, since this tool cannot know which branches exist
+
 workflow .github/workflows/ci.yml: 5 jobs
   typecheck
     :32  npm ci
@@ -21,7 +24,7 @@ workflow .github/workflows/ci.yml: 5 jobs
     :125  npm --prefix mcp run eval
     :128  node mcp/scripts/assert-eval-pass.mjs mcp/eval/slice15-eval-report.json --fresh
 
-Slice 16 harness (tools/slice16-harness/test): 0 of 6 test files launched by a CI step  ->  OPEN
+Slice 16 harness (tools/slice16-harness/test): 0 of 6 test files launched by a CI step, 0 in a step that gates the job  ->  OPEN
   -  tools/slice16-harness/test/dd-rulings.test.mjs   no CI step
   -  tools/slice16-harness/test/grade.test.mjs   no CI step
   -  tools/slice16-harness/test/grader.test.mjs   no CI step
@@ -30,7 +33,7 @@ Slice 16 harness (tools/slice16-harness/test): 0 of 6 test files launched by a C
   -  tools/slice16-harness/test/runtime-guards.test.mjs   no CI step
   prerequisite: the harness MCP client refuses without mcp/dist ("MCP server build not found"), so the step must follow an MCP build in the same job
 
-MCP package (mcp/test): 3 of 3 test files launched by a CI step  ->  CLOSED
+MCP package (mcp/test): 3 of 3 test files launched by a CI step, 3 in a step that gates the job  ->  CLOSED
   ok mcp/test/compute-tools.test.ts   job mcp, :122
   ok mcp/test/envelope.test.ts   job mcp, :122
   ok mcp/test/provenance-bake.test.ts   job mcp, :122
@@ -45,5 +48,30 @@ what STATUS.md says
   STATUS.md:420  "to do: MCP + Slice 16 suites into Actions"
       MCP half: done: a CI step runs the MCP package tests
       Slice 16 half: open
+
+taken on trust: not followed, and treated as not launching the harness and as letting the job go on
+  :32 :51 :91 :116  npm ci
+  :32 :51 :91 :116  [package.json "prepare"] node tools/setup-hooks.mjs   (an install script, run by npm ci; script not read; read by hand at 50272cc: it sets git core.hooksPath and writes no file in the working tree)
+  :35  npx tsc --noEmit
+  :54  [package.json "build"] vite build   (not known: is not a program this tool knows)
+  :119  npm --prefix mcp ci
+  :122  [mcp/package.json "build"] tsc -p .   (the MCP build: taken to write mcp/dist, as mcp/tsconfig.json directs)
+  :122  [mcp/package.json "postbuild"] node scripts/bake-provenance.mjs   (script not read; read by hand at 50272cc: it adds files under mcp/dist/mcp/src/generated and removes only its own repo-assets directory there)
+  :125  [mcp/package.json "eval"] tsc --target ES2022 --lib ES2022 --module NodeNext --moduleResolution NodeNext --esModuleInterop --skipLibCheck --strict --rootDir . --outDir dist eval/run-eval.ts   (not known: writes and removes files where its configuration says, which this tool does not read)
+  :125  [mcp/package.json "eval"] node dist/eval/run-eval.js   (script not read; not known: runs a script this tool has not followed)
+  :128  node mcp/scripts/assert-eval-pass.mjs mcp/eval/slice15-eval-report.json --fresh   (script not read; not known: runs a script this tool has not followed)
+  remote actions: actions/checkout@v4 (5 steps), actions/setup-node@v4 (5 steps)
+  "not known" is a command or action this tool cannot say leaves files alone: a launch after one, in the same job, is marked unclear
+  not read: the test files a launch runs, what a script that was read goes on to import, and what npm installs
+
+read by hand at 50272cc, and relied on only while each is that same file (git blob id)
+  tools/run-tests.mjs  c7009c1  same   walks tests and src/v2 from the directory it is started in, runs each *.test.mjs there with node --test, and reads no argument
+  mcp/tsconfig.json  6abb375  same   outDir dist, rootDir ..: `tsc -p .` in mcp/ writes mcp/dist/mcp/src/index.js, or fails
+  mcp/scripts/bake-provenance.mjs  becc824  same   adds files under mcp/dist/mcp/src/generated and removes only its own repo-assets directory there
+  tools/setup-hooks.mjs  9322683  same   sets git core.hooksPath and writes no file in the working tree
+  tests/v2-slice5-cutover.test.mjs  6a3dc8c  same   starts one run of its own, `node --test tests/v2-slice4-cutover.test.mjs`, by that name
+
+files that name slice16-harness: 31; files that hold a quoted --test: 6; .npmrc files: 0
+  one of the first run as a program, or where a launch reaches it; one of the second run by a launch and not read by hand; an .npmrc where npm runs: each would be listed above
 
 OPEN: no CI step runs the Slice 16 harness suite.

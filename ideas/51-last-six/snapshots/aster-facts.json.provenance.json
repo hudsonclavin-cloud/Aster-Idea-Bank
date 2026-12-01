@@ -8,10 +8,10 @@
   "readBlob": "70de6b0feb6e8af04071577f9b9aacfd5b87bd08",
   "sourceSha256": "a6e31863ccf31e91cece52cb37ac34aab3007a45a97f22e5baac9c83f56cfffe",
   "sourceBytes": 85235,
-  "copiedAt": "2026-12-01T07:22:24.110Z",
+  "copiedAt": "2026-12-01T12:09:18.558Z",
   "mode": "derived",
-  "note": "derived by build-data.mjs from the committed blobs of STATUS.md, AGENTS.md, package.json, tools/slice16-harness/mcp-client.mjs, tools/slice16-harness/test/pipeline.test.mjs and the git tree of tools/slice16-harness/test and mcp/test; each quoted line carries its line number and each source its blob id inside the file",
+  "note": "derived by build-data.mjs from the committed blobs of STATUS.md, AGENTS.md, package.json, tools/slice16-harness/mcp-client.mjs, tools/slice16-harness/test/pipeline.test.mjs, the blob ids of the five files lastsix.js relies on as read by hand (tools/run-tests.mjs, mcp/tsconfig.json, mcp/scripts/bake-provenance.mjs, tools/setup-hooks.mjs, tests/v2-slice5-cutover.test.mjs; not quoted), the git tree of tools/slice16-harness/test, mcp/test and .github/workflows, the tracked .npmrc files (npmConfigFiles), and git grep -l at the commit for slice16-harness (harnessMentions) and for a quoted --test (nestedLaunches); each quoted line carries its line number and each source its blob id inside the file",
   "readMatchesCommitted": true,
-  "writtenSha256": "fbb32c9aa57f5d7b580ac700361d1eecbf50d39f59faea17a40fe5fb6c2eb811",
-  "writtenBytes": 3242
+  "writtenSha256": "236fa6defb87469271fc06f3447ddcb019443a7fc9c654a2e29f4138ac8a2e0d",
+  "writtenBytes": 5851
 }
