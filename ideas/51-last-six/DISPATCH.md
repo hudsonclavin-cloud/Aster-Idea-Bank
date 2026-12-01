@@ -7,6 +7,9 @@ been run in Aster and it has not been through Aster's dispatch review. Nothing i
 write it. Everything below the rule is the dispatch, in the shape of AGENTS.md §6. Save it under a
 version-marked filename outside the repository, or paste it; do not commit it.
 
+Every command and count in it was measured on Linux, on Node 22.23.5 and 24.23.0. None was tried on
+Windows PowerShell, which is where Aster is developed. Read Steps 2, 3 and 5 with that in mind.
+
 ---
 
 ## Dispatch CI-L4-1 — Slice 16 harness suite into the `mcp` CI job
@@ -24,7 +27,8 @@ still open: no step in the workflow launches `tools/slice16-harness/test/*.test.
 connects to the built MCP server and fails without `mcp/dist`, so the new step belongs in the `mcp`
 job, after the build.
 
-**Active founding doc:** none. Hudson to name one if this should sit inside a slice.
+**Active founding doc:** none. The template expects a path here and this is not one. Hudson to supply
+it, or to confirm that a hygiene dispatch runs without one, before this is handed to an agent.
 
 **Locked decisions:** DEC-14-5 (`src/v2/SLICE_14_FOUNDING.md:139`) created `ci.yml`. This dispatch adds
 a step to a job that already exists; it adds no job, no trigger and no dependency.
@@ -44,8 +48,11 @@ Verification: the marker is found at least twice; the tree is clean; the blob id
 STOP gate: If the blob id does not begin `64ba444`, STOP and report — do not proceed. The workflow has
 changed since this dispatch was written and the insertion point must be re-read.
 
-**Step 2 — Write the scope file**
-Write `.dispatch-scope` with LF endings and exactly these three lines:
+**Step 2 — Overwrite the scope file**
+`.dispatch-scope` is tracked and exists at HEAD, holding the previous dispatch's scope
+(`# S20-OVERNIGHT2 FINAL`). This step overwrites that known file; it is not a create. Replace its
+whole content with exactly these three lines, with LF endings (PowerShell's `Set-Content` writes CRLF
+unless told otherwise):
 
 ```
 # CI-L4-1-HARNESS-2026-12-01-A
@@ -66,8 +73,9 @@ Verification: the first prints `tests 29`, `pass 29`, `fail 0`. The second print
 `pass 191`, `fail 0`. `git status --porcelain` still shows only `.dispatch-scope`.
 Tripwire: if either count differs, or `mcp/node_modules` is missing so the build cannot run, stop and
 report. Do not install anything (AGENTS.md §2.1 rule 6) and do not put a red suite into CI.
-Use the glob form above. `node --test tools/slice16-harness/test/` (the directory form) runs nothing
-on Node 22 and 24; it fails with `Cannot find module`.
+Use the glob form above; it is the command STATUS.md:361 records. Where the shell does not expand the
+glob, Node 21 and later expand it. `node --test tools/slice16-harness/test/` (the directory form) runs
+nothing on Node 22 and 24; it fails with `Cannot find module`.
 
 **Step 4 — Add the step**
 In `.github/workflows/ci.yml`, job `mcp`, insert the six lines between the step "MCP build and tests"
@@ -122,6 +130,8 @@ New:
 7. CI hardening (L4-1/L4-3): MCP + Slice 16 suites are in Actions (job `mcp`; the Slice 16 step awaits its first recorded green run). Still to do: truthful default `npm test`.
 ```
 
+Search for each old line as a literal string (`Select-String -SimpleMatch`), not as a pattern: the
+lines contain `*`, `(` and `+`.
 Verification: `git diff --numstat -- STATUS.md` prints `2	2	STATUS.md`.
 Tripwire: if either old line is not found exactly once, stop and report. Do not edit by line number.
 
@@ -137,16 +147,23 @@ git commit -m "docs(status): L4-1 CI gap partly closed; MCP and Slice 16 suites 
 
 *(Two commits, one logical change each. The scope file rides with the first, as in `787c7af`.)*
 
-**Step 6 — Hudson only: push and read the run**
-STOP gate: If the Actions run for the pushed commits does not show job `mcp (build, test, eval)` green
-with the step "Slice 16 harness tests" reporting `pass 191`, STOP and report — do not proceed. Revert
-the first commit and attach the step's log. A green run is the only evidence that this works on
-GitHub's runner; nothing before this step measured that.
+The agent's work ends here. It does not push and it does not wait for a run.
+
+### After the commits — Hudson only
+Push, then read the Actions run for the pushed commits. A green run is the only evidence that this
+works on GitHub's runner; nothing in Steps 1 to 5 measured that.
+STOP gate: If the run does not show job `mcp (build, test, eval)` green with the step "Slice 16
+harness tests" reporting `pass 191`, STOP and report — do not proceed. Revert both commits, the
+STATUS.md one first and the workflow one second, so that STATUS.md again says the gap is open and
+`main` is back to its prior workflow. Keep the failing step's log.
+If the run is green, replace "no green Actions run recorded yet" and "awaits its first recorded green
+run" in STATUS.md with the run number. That is a third, one-file commit and it is not part of this
+dispatch.
 
 ### Final report
 Report: both commit SHAs; each gate as expected value → actual value (blob `64ba444`, `29/29`,
-`191/191`, numstat `6 0`, numstat `2 2`, blob `c0ec4ef`); the contents of `.dispatch-scope`; and, once
-Hudson has pushed, the Actions run number and the `pass` count the new step printed.
+`191/191`, numstat `6 0`, numstat `2 2`, blob `c0ec4ef`); and the contents of `.dispatch-scope`. The
+Actions run number is Hudson's to record after the push; the agent's report does not include it.
 
 ### Constraints
 - Never `git push`.
